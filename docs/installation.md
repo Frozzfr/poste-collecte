@@ -11,14 +11,14 @@
 | Carte microSD | lecteur de carte pour le PC |
 | Câble Ethernet | Relié au réseau du local technique |
 | PC du technicien | Avec Raspberry Pi Imager, un terminal et un client SSH (`ssh`) |
-| Compte GitHub | Avec accès au dépôt `Frozzfr/poste-collecte` |
+| Accès Internet | Pour le Raspberry Pi (mises à jour et clonage du dépôt public) |
 
 
 | Valeur | Signification | Exemple |
 |---|---|---|
 | `<HOTE>` | Nom d'hôte du Raspberry Pi | `poste-collecte` |
 | `<UTILISATEUR>` | Compte créé sur le Raspberry Pi | `technicien` |
-| `<IP_DU_PI>` | Adresse IP du Raspberry Pi (voir `docs/reseau.md`) | `projet-1@projet-1.local` |
+| `<IP_DU_PI>` | Adresse IP du Raspberry Pi (voir `docs/reseau.md`) | `192.168.10.41` ou `<HOTE>.local` |
 
 ---
 ## Étape 1 — Préparer la carte SD (sur le PC)
@@ -75,20 +75,8 @@ sudo apt install -y git
 ---
 ## Étape 5 — Cloner le dépôt (sur le Raspberry Pi)
 
-1. Générer une clé SSH **propre au Raspberry Pi** :
-
 ```bash
-ssh-keygen -t ed25519 -C "<HOTE>"
-cat ~/.ssh/id_ed25519.pub
-```
-
-1. Sur GitHub : dépôt `poste-collecte` → Settings → Deploy keys → Add deploy key, coller la clé publique affichée
-
-2.
-
-```bash
-ssh -T git@github.com
-git clone git@github.com:Frozzfr/poste-collecte.git ~/poste-collecte
+git clone https://github.com/Frozzfr/poste-collecte.git ~/poste-collecte
 ```
 
 ---
