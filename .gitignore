@@ -1,0 +1,10 @@
+rapports/
+*.log
+
+.DS_Store
+._*
+
+*.swp
+*~
+
+.env
